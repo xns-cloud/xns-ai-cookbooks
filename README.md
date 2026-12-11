@@ -28,8 +28,8 @@ is where to go when re-embedding on every run stops being acceptable.
 Each recipe includes three things:
 
 1. **Architecture blueprint** — a text diagram showing where XNS sits in the
-   pipeline and why reads on the $12 plan carrying no download or request fee
-   matters at that point.
+   pipeline and why it matters there that reads on the $12 plan carry no
+   download or request fee.
 2. **Runnable script** — Python, under 60 seconds on a laptop once prerequisites
    are in place.
 3. **Config block** — JSON to wire XNS into Claude Desktop, Cursor, or any MCP
