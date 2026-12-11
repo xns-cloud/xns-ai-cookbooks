@@ -92,9 +92,10 @@ model — there is nothing else enforcing it.
 
 Local-file tools are fine for single-worker runs, but their files are not
 automatically available to workers running elsewhere and can disappear
-with an ephemeral container. On the $12 plan, reads carry no download or
-request fee, which matters here because agent loops re-read: a reviewing
-agent fetches the same draft on every iteration.
+with an ephemeral container.
+On the $12 plan, reads carry no download or request fee, which matters
+here because agent loops re-read: a reviewing agent fetches the same
+draft on every iteration.
 LLM inference and context use remain separate from storage transfer.
 
 ## Prerequisites
@@ -248,7 +249,7 @@ bandwidth rather than overhead, run it against artifacts in the megabytes.
 - **No results file.** The table goes to stdout. A recipe that writes
   artifacts onto your disk as a side effect is harder to trust.
 - **No cost column, and no comparison against anyone's published rate.**
-  This recipe carries no dollar figures, by construction.
+  The timings carry no dollar figures, by construction.
   An estimated bill is a claim about a third party's pricing that goes
   stale silently, and a rate published into a scraped corpus cannot be
   retracted. Timings are something you measured; a bill is not.
