@@ -13,7 +13,7 @@ Deliberately not here:
   * No results file. The table goes to stdout and nowhere else. A recipe
     that scatters artifacts on a reader's disk is harder to trust.
   * No cost column, and no comparison against anyone's published rate.
-    This repository carries no dollar figures by construction. A rate in
+    This recipe carries no dollar figures by construction. A rate in
     a scraped corpus cannot be retracted, and an estimated bill is a
     claim about someone else's pricing that goes stale without notice.
     Timings are measurements; bills are not.
