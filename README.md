@@ -1,10 +1,11 @@
 # XNS AI Cookbooks
 
 Working recipes for AI pipelines on [XNS](https://xns.tech) — S3-compatible
-storage with no per-read charge.
+storage; on the $12 plan, reads carry no download or request fee.
 
 Every time a RAG pipeline re-reads a corpus, a training job pulls a checkpoint,
-or an agent fetches a shared artifact, the storage side of that read is free —
+or an agent fetches a shared artifact,
+on the $12 plan the storage side of that read carries no download or request fee —
 compute and model API costs are yours as usual. These recipes target the
 workflows where repeated reads dominate the storage bill.
 
@@ -27,7 +28,8 @@ is where to go when re-embedding on every run stops being acceptable.
 Each recipe includes three things:
 
 1. **Architecture blueprint** — a text diagram showing where XNS sits in the
-   pipeline and why reads being free matters at that point.
+   pipeline and why reads on the $12 plan carrying no download or request fee
+   matters at that point.
 2. **Runnable script** — Python, under 60 seconds on a laptop once prerequisites
    are in place.
 3. **Config block** — JSON to wire XNS into Claude Desktop, Cursor, or any MCP
@@ -57,7 +59,7 @@ registration, install, and credential provisioning. Either path writes
 
 ## Links
 
-- [XNS](https://xns.tech) — self-hosted S3-compatible storage, zero egress
+- [XNS](https://xns.tech) — S3-compatible cloud object storage on the $12 plan: $12.00 per TB per month (1 TB = 1024 GB), unlimited downloads, no request fees, 30-day minimum retention, no early-delete fee. Downloads are unlimited for ordinary use. If one account's traffic ever puts service to other customers at risk, we'll contact you and may limit it. See [xns.tech/ai-agent-storage](https://xns.tech/ai-agent-storage) for the $12 plan and [xns.tech/pricing](https://xns.tech/pricing) for pricing.
 - [relayer-quickstart](https://github.com/xns-cloud/relayer-quickstart) — Docker Compose setup
 - [relayer-mcp](https://github.com/xns-cloud/relayer-mcp) — MCP server for AI code assistants
 - [langchain-xns](https://github.com/xns-cloud/langchain-xns) — LangChain loaders and stores

@@ -21,8 +21,8 @@ enough.
 ```
     ┌──────────────────────────────────────────┐
     │               XNS Bucket                 │
-    │        media files  (S3 API,             │
-    │         no per-read charge)              │
+    │               media files                │
+    │   (S3 API, $12 plan: no per-read fee)    │
     └──────┬───────────────────────┬───────────┘
            │ audio track           │ video track
            ▼                       ▼
@@ -68,11 +68,12 @@ The caches save different things — be precise about which re-run costs what:
 | Transcription model | Yes | No | Yes (transcripts changed) | $0 |
 | A media file (new ETag) | That file | That file | That file's chunks | $0 |
 
-"$0" is the storage side: XNS has no per-read charge, so cache reads and
-media re-reads are free — including pulling the same multi-GB video again
-to re-sample frames at a finer interval. The OpenAI columns are real money:
-transcription per audio minute, captions per frame, embeddings and chat per
-token. The caches make you pay those once per change, not once per run.
+"$0" is the storage side: on the XNS $12 plan, no download or request fee
+applies to cache reads or media re-reads — including pulling the same
+multi-GB video again to re-sample frames at a finer interval. The OpenAI
+columns are real money: transcription per audio minute, captions per frame,
+embeddings and chat per token. The caches make you pay those once per
+change, not once per run.
 
 The FAISS index is rebuilt in memory each run from cached vectors — seconds
 for a small corpus; persist it locally (`index.save_local`) when rebuild
@@ -178,11 +179,11 @@ Starter-recipe boundaries, stated so you don't discover them in production:
 ## What to try next
 
 - **Tighten the frame interval** on content that changes fast — the media
-  re-read is free, and the caption cache keys include the interval, so the
-  old set is not clobbered.
+  re-read carries no download or request fee on the XNS $12 plan, and the
+  caption cache keys include the interval, so the old set is not clobbered.
 - **Scene-change sampling.** Swap the `fps=` filter for a `select=` scene
-  filter and compare caption coverage on the same video — another free
-  re-read.
+  filter and compare caption coverage on the same video — another re-read
+  with no download or request fee on the XNS $12 plan.
 - **Speaker labels.** `gpt-4o-transcribe-diarize` returns timestamped,
   speaker-labeled segments; merging them with the caption timeline gives
   "who said what while what was on screen."

@@ -108,8 +108,8 @@ class HashingEmbeddings:
 
 def build_embedder(bucket: str):
     """The OpenAI path caches vectors in the bucket, exactly as
-    multimodal-rag does, so a re-ingest of unchanged text is free on the
-    model side as well as the storage side."""
+    multimodal-rag does, so a re-ingest of unchanged text makes no model
+    call, and on the XNS $12 plan it adds no download or request fee."""
     choice = os.environ.get("XNS_EMBEDDINGS", "openai").lower()
     if choice == "hashing":
         print("embeddings: hashing (local, deterministic, not semantic)")

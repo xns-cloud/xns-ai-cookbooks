@@ -14,8 +14,8 @@ This is a single-writer, single-process starter recipe. It demonstrates
 reliable checkpoint handoff between machines, not distributed or sharded
 checkpointing.
 
-> **Cost boundary:** re-reading from XNS has no storage-side per-read
-> charge. GPU time, stored capacity, and transfer time still apply. See
+> **Cost boundary:** re-reads on the XNS $12 plan carry no download or request fee.
+> GPU time, stored capacity, and transfer time still apply. See
 > [xns.tech/pricing](https://xns.tech/pricing) for rates.
 
 ```yaml
@@ -58,7 +58,7 @@ design — see [Scale](#scale).
    │  checkpoints/<run-id>/step-000500/             │
    │    the files your trainer wrote  ·             │
    │    MANIFEST.json  (uploaded last)              │
-   │  (S3 API — no XNS storage-side per-read charge)│
+   │  (S3 API, $12 plan: no per-read fee)           │
    └────────┬──────────────────────────▲────────────┘
             │ pull newest complete      │ multipart push after
             │ checkpoint on start       │ each local save
@@ -75,10 +75,10 @@ design — see [Scale](#scale).
 
 | Situation | What gets pulled | What still costs |
 |---|---|---|
-| Preempted mid-run | Newest complete checkpoint | GPU time, stored capacity, and transfer time; no XNS storage-side per-read charge |
+| Preempted mid-run | Newest complete checkpoint | GPU time, stored capacity, and transfer time; no download or request fee on the XNS $12 plan |
 | Moving to a bigger GPU | Same | Same |
-| Re-running eval on an old checkpoint | Selected step prefix | GPU time and transfer time; no XNS storage-side per-read charge |
-| Sharing weights with a teammate | Selected prefix | Their compute and transfer time; no XNS storage-side per-read charge |
+| Re-running eval on an old checkpoint | Selected step prefix | GPU time and transfer time; no download or request fee on the XNS $12 plan |
+| Sharing weights with a teammate | Selected prefix | Their compute and transfer time; no download or request fee on the XNS $12 plan |
 
 ## Quickstart
 
@@ -340,6 +340,6 @@ bucket and prefixes authorized by the credentials available to the Relayer.
   through retention before enabling it.
 - **Multi-provider training.** Workers that can reach the Relayer and
   authenticate to the bucket can recover from the same checkpoint prefix,
-  which is where the absence of a storage-side per-read charge stops being
-  an accounting detail. Transfer time still depends on bandwidth.
+  which is where paying no download or request fee on the XNS $12 plan
+  stops being an accounting detail. Transfer time still depends on bandwidth.
 - **Distributed checkpointing** for sharded multi-node runs.
