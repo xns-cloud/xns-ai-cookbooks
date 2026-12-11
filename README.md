@@ -1,7 +1,9 @@
 # XNS AI Cookbooks
 
 Working recipes for AI pipelines on [XNS](https://xns.tech) — S3-compatible
-storage; on the $12 plan, reads carry no download or request fee.
+storage with a $6 plan and a $12 plan. Every recipe runs on either one. On the
+$12 plan, reads carry no download or request fee; the $6 plan starts with a
+100 GB free tier.
 
 Every time a RAG pipeline re-reads a corpus, a training job pulls a checkpoint,
 or an agent fetches a shared artifact,
@@ -53,13 +55,14 @@ docker compose up -d
 claude mcp add relayer -- npx @xns-cloud/relayer-mcp@latest
 ```
 
-Then ask the agent to *"set up XNS storage."* It handles prerequisites, account
-registration, install, and credential provisioning. Either path writes
-`~/.xns/credentials`, which every recipe reads automatically.
+Then ask the agent to *"set up XNS storage."* It asks which plan you
+want, then handles prerequisites, account registration, install, and credential
+provisioning. Either path writes `~/.xns/credentials`, which every recipe reads
+automatically.
 
 ## Links
 
-- [XNS](https://xns.tech) — S3-compatible cloud object storage on the $12 plan: $12.00 per TB per month (1 TB = 1024 GB), unlimited downloads, no request fees, 30-day minimum retention, no early-delete fee. Downloads are unlimited for ordinary use. If one account's traffic ever puts service to other customers at risk, we'll contact you and may limit it. See [xns.tech/ai-agent-storage](https://xns.tech/ai-agent-storage) for the $12 plan and [xns.tech/pricing](https://xns.tech/pricing) for pricing.
+- [XNS](https://xns.tech) — S3-compatible cloud object storage with two plans. The $6 plan: $6.00 per TB per month (1 TB = 1024 GB), with a 100 GB free tier for new accounts. 30-day minimum retention, no early-delete fee. The $12 plan: $12.00 per TB per month (1 TB = 1024 GB). Unlimited downloads. No request fees. 30-day minimum retention, no early-delete fee. Downloads are unlimited for ordinary use. If one account's traffic ever puts service to other customers at risk, we'll contact you and may limit it. Choose the $6 plan for backups, archives and trying XNS out. Choose the $12 plan for data you read often, such as AI agents and RAG. See [xns.tech/pricing](https://xns.tech/pricing) for pricing and [xns.tech/ai-agent-storage](https://xns.tech/ai-agent-storage) for the $12 plan.
 - [relayer-quickstart](https://github.com/xns-cloud/relayer-quickstart) — Docker Compose setup
 - [relayer-mcp](https://github.com/xns-cloud/relayer-mcp) — MCP server for AI code assistants
 - [langchain-xns](https://github.com/xns-cloud/langchain-xns) — LangChain loaders and stores
