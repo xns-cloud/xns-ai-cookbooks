@@ -20,7 +20,7 @@ enough.
     ┌──────────────────────────────────────────┐
     │               XNS Bucket                 │
     │    contracts/*.pdf   finance/*.xlsx      │
-    │       (S3 API, no per-read charge)       │
+    │   (S3 API, $12 plan: no per-read fee)    │
     └──────┬───────────────────────────────────┘
            │ XNSBlobLoader — filters on the listing,
            │ so non-matching keys are never fetched
@@ -124,8 +124,8 @@ check a number instead of trusting it.
 | One document (new ETag) | That file | That file | $0 |
 | Add 50 documents | Those files | Those files | $0 |
 
-The storage column reflects XNS's no-per-read-charge model for this access
-pattern; compute, capacity, and model API usage are still yours.
+The storage column reflects the XNS $12 plan: no download or request fee for
+this access pattern; compute, capacity, and model API usage are still yours.
 
 Note the asymmetry with a transcription pipeline: here the parse stage is
 local CPU, not a metered API. The parse cache buys wall-clock, not money.

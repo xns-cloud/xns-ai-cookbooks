@@ -93,10 +93,10 @@ whole recipe: `docker compose down -v` throws the index away and the next
 query rebuilds it from object storage rather than from the embedding
 provider.
 
-Storage reads carry no per-read charge under the product model this
-repository assumes, which is what makes "restore on every cold start"
-a reasonable default rather than something to avoid. Embedding and
-generation are billed by your model provider as usual.
+On the XNS $12 plan, storage reads carry no download or request fee,
+which is what makes "restore on every cold start" a reasonable default
+rather than something to avoid. Embedding and generation are billed by
+your model provider as usual.
 
 ## Prerequisites
 

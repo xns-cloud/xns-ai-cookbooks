@@ -18,9 +18,9 @@ everything capable of changing the output:
   extract key = parse fingerprint + schema hash + prompt version + model
 
 So a nightly re-run over an unchanged corpus makes no model calls at all,
-and changing the schema re-extracts without re-parsing.  Reads from XNS
-carry no per-read charge, so those cache lookups and the corpus re-read
-cost nothing on the storage side.  Model calls are billed by OpenAI as
+and changing the schema re-extracts without re-parsing.  Reads on the
+XNS $12 plan carry no download or request fee, and that covers the cache
+lookups and the corpus re-read.  Model calls are billed by OpenAI as
 usual — the cache exists to avoid repeating them.
 
 Each document's record is written to `extracted/` as a durable artifact

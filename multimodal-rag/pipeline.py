@@ -18,9 +18,9 @@ only pays for what changed:
   - caption cache key    = object ETag + frame interval + vision model
   - embedding cache key  = chunk content hash + embedding model
 
-Reads from XNS carry no per-read charge, so cache hits cost nothing on
-the storage side.  OpenAI API calls are billed by OpenAI as usual —
-caching exists to avoid repeating them.
+On the XNS $12 plan, reads carry no download or request fee, cache hits
+included.  OpenAI API calls are billed by OpenAI as usual — caching
+exists to avoid repeating them.
 
 Usage:
     pip install -r requirements.txt      # plus: ffmpeg on PATH
