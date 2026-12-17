@@ -27,6 +27,7 @@ is where to go when re-embedding on every run stops being acceptable.
 | [Agent Workspace](agent-workspace/) | CrewAI agents exchanging artifacts through a shared bucket | Ready |
 | [Persistent Index](persistent-index/) | Qdrant collection snapshotted to XNS; a cold container restores and queries without re-embedding | Ready |
 | [boto3 at Scale](boto3-at-scale/) | boto3 settings for 64-thread writers, large checkpoints, presigned hand-offs and paged listings | Ready |
+| [xns-cli for s5cmd Users](xns-cli-for-s5cmd/) | The s5cmd command line, run through `xns`, with a script that compares both against your Relayer | Ready |
 
 Each recipe includes three things:
 

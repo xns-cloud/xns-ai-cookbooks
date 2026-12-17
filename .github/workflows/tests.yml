@@ -72,3 +72,12 @@ jobs:
       - name: Offline tests
         working-directory: boto3-at-scale
         run: python test_xns_boto3.py
+
+  xns-cli-for-s5cmd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # compare.sh needs a Relayer and both tools to run; CI checks the script itself.
+      - name: Shellcheck
+        run: shellcheck xns-cli-for-s5cmd/compare.sh
