@@ -28,6 +28,7 @@ is where to go when re-embedding on every run stops being acceptable.
 | [Persistent Index](persistent-index/) | Qdrant collection snapshotted to XNS; a cold container restores and queries without re-embedding | Ready |
 | [boto3 at Scale](boto3-at-scale/) | boto3 settings for 64-thread writers, large checkpoints, presigned hand-offs and paged listings | Ready |
 | [xns-cli for s5cmd Users](xns-cli-for-s5cmd/) | The s5cmd command line, run through `xns`, with a script that compares both against your Relayer | Ready |
+| [LangChain and LlamaIndex Loaders](langchain-loaders/) | Bucket → `XNSLoader` or LlamaIndex `S3Reader` → Documents with stable ids, checked against the stock S3 loaders | Ready |
 
 Each recipe includes three things:
 

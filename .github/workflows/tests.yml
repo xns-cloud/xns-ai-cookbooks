@@ -81,3 +81,20 @@ jobs:
       # compare.sh needs a Relayer and both tools to run; CI checks the script itself.
       - name: Shellcheck
         run: shellcheck xns-cli-for-s5cmd/compare.sh
+
+  langchain-loaders:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The stock loaders in requirements-compare.txt only run with --compare
+      # against a Relayer, so the offline tests install the base set.
+      - name: Install dependencies
+        run: pip install -r langchain-loaders/requirements.txt
+
+      - name: Offline tests
+        working-directory: langchain-loaders
+        run: python test_loaders.py
