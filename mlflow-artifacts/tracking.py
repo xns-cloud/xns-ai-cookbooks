@@ -63,7 +63,7 @@ def use_xns(cfg: dict | None = None) -> dict:
     MLflow talks to S3 through boto3, which takes its endpoint from
     MLFLOW_S3_ENDPOINT_URL and its keys and retry settings from the standard
     AWS variables. Adaptive retries ride out the 503 SlowDown a Relayer sends
-    past 32 uploads at once, which log_artifacts on a big folder can reach.
+    past 32 uploads at once, which several jobs logging together can reach.
     """
     cfg = cfg or resolve_config()
     os.environ["MLFLOW_S3_ENDPOINT_URL"] = cfg["endpoint"]
