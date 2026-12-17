@@ -55,3 +55,20 @@ jobs:
       - name: Offline tests
         working-directory: persistent-index
         run: python test_index.py
+
+  boto3-at-scale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The offline tests check the settings and the retry counter; they never reach a gateway.
+      - name: Install test dependencies
+        run: pip install -r requirements.txt
+        working-directory: boto3-at-scale
+
+      - name: Offline tests
+        working-directory: boto3-at-scale
+        run: python test_xns_boto3.py
