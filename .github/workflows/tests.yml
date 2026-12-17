@@ -126,3 +126,17 @@ jobs:
       - name: Offline tests
         working-directory: duckdb-parquet
         run: python test_query.py
+
+  hf-datasets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # hf_xns.py imports datasets and s3fs only inside the demo, so the
+      # offline tests need nothing installed.
+      - name: Offline tests
+        working-directory: hf-datasets
+        run: python test_hf_xns.py

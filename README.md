@@ -31,6 +31,7 @@ is where to go when re-embedding on every run stops being acceptable.
 | [LangChain and LlamaIndex Loaders](langchain-loaders/) | Bucket → `XNSLoader` or LlamaIndex `S3Reader` → Documents with stable ids, checked against the stock S3 loaders | Ready |
 | [MLflow Artifacts](mlflow-artifacts/) | MLflow run → checkpoints, eval files, dataset lineage and registered models in XNS → read back, delete, `mlflow gc` | Ready |
 | [DuckDB and Parquet](duckdb-parquet/) | DuckDB → partitioned Parquet in XNS → aggregate scans and point lookups in place, every answer checked | Ready |
+| [Hugging Face Datasets](hf-datasets/) | `datasets` → `save_to_disk`, Parquet shards and streaming on `s3://` paths → every row checked, plus what the cache does after an overwrite | Ready |
 
 Each recipe includes three things:
 
