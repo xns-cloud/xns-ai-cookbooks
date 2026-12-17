@@ -140,3 +140,17 @@ jobs:
       - name: Offline tests
         working-directory: hf-datasets
         run: python test_hf_xns.py
+
+  ray-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # ray_data.py imports Ray and PyArrow only inside the demo, so the
+      # offline tests need nothing installed.
+      - name: Offline tests
+        working-directory: ray-data
+        run: python test_ray_data.py

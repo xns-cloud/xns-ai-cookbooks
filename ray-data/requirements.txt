@@ -1,0 +1,2 @@
+ray[data,tune]>=2.40
+pyarrow>=14
