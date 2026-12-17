@@ -30,6 +30,7 @@ is where to go when re-embedding on every run stops being acceptable.
 | [xns-cli for s5cmd Users](xns-cli-for-s5cmd/) | The s5cmd command line, run through `xns`, with a script that compares both against your Relayer | Ready |
 | [LangChain and LlamaIndex Loaders](langchain-loaders/) | Bucket → `XNSLoader` or LlamaIndex `S3Reader` → Documents with stable ids, checked against the stock S3 loaders | Ready |
 | [MLflow Artifacts](mlflow-artifacts/) | MLflow run → checkpoints, eval files, dataset lineage and registered models in XNS → read back, delete, `mlflow gc` | Ready |
+| [DuckDB and Parquet](duckdb-parquet/) | DuckDB → partitioned Parquet in XNS → aggregate scans and point lookups in place, every answer checked | Ready |
 
 Each recipe includes three things:
 
