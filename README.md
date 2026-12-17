@@ -26,6 +26,7 @@ is where to go when re-embedding on every run stops being acceptable.
 | [Fine-Tune Checkpointing](finetune-checkpointing/) | Model weights ↔ GPU clusters via S3 multipart | Ready |
 | [Agent Workspace](agent-workspace/) | CrewAI agents exchanging artifacts through a shared bucket | Ready |
 | [Persistent Index](persistent-index/) | Qdrant collection snapshotted to XNS; a cold container restores and queries without re-embedding | Ready |
+| [boto3 at Scale](boto3-at-scale/) | boto3 settings for 64-thread writers, large checkpoints, presigned hand-offs and paged listings | Ready |
 
 Each recipe includes three things:
 
