@@ -32,6 +32,7 @@ is where to go when re-embedding on every run stops being acceptable.
 | [MLflow Artifacts](mlflow-artifacts/) | MLflow run → checkpoints, eval files, dataset lineage and registered models in XNS → read back, delete, `mlflow gc` | Ready |
 | [DuckDB and Parquet](duckdb-parquet/) | DuckDB → partitioned Parquet in XNS → aggregate scans and point lookups in place, every answer checked | Ready |
 | [Hugging Face Datasets](hf-datasets/) | `datasets` → `save_to_disk`, Parquet shards and streaming on `s3://` paths → every row checked, plus what the cache does after an overwrite | Ready |
+| [Ray Data and Ray Tune](ray-data/) | Ray Data Parquet in XNS → parallel reads; Tune checkpoints in XNS → a killed trial resumes from its last checkpoint | Ready |
 
 Each recipe includes three things:
 
