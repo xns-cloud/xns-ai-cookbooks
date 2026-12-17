@@ -1,0 +1,4 @@
+-r requirements.txt
+langchain-community>=0.4
+unstructured>=0.16
+llama-index-readers-s3>=0.7
