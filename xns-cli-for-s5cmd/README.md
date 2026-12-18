@@ -19,7 +19,8 @@ recipe:
   name: xns-cli-for-s5cmd
   replaces: s5cmd 2.3.0
   same: cp, ls, du, cat, head, pipe, mv, rm, sync, run, presign, mb, rb, --json, wildcards
-  removed: AWS-only flags (storage class, KMS, Glacier, regions, requester pays) and select
+  noted: AWS-only flags (storage class, Glacier, regions, requester pays) run with a note
+  refused: KMS options and select
   added: auth login, profiles, register, mcp install
 ```
 
@@ -98,18 +99,19 @@ All steps: same output from s5cmd and xns.
 
 ## What is different
 
-`xns` removes options that only mean something on AWS. A script that
-passes one of them to s5cmd needs that option taken out before it runs
-under `xns`.
+Some s5cmd options only mean something on AWS. From `xns` v0.3.1, most of
+them no longer stop a script: the command runs and prints a one-line note
+on standard error saying what XNS does instead. They are left out of
+`--help`. Only the KMS options and `select` stop the command.
 
-| s5cmd option or command | Where | Why it is gone |
+| s5cmd option or command | Where | What `xns` does |
 |---|---|---|
-| `--storage-class` | cp, mv, sync, pipe | AWS storage classes |
-| `--sse-kms-key-id` | cp, mv, sync, pipe | AWS KMS |
-| `--force-glacier-transfer`, `--ignore-glacier-warnings` | cp, mv, sync | AWS Glacier |
-| `--source-region`, `--destination-region` | cp, mv, sync | AWS regions |
-| `--request-payer` | global | AWS requester-pays buckets |
-| `select` | command | XNS storage does not support S3 Select; `xns select` says so |
+| `--storage-class` | cp, mv, sync, pipe | Runs and notes that XNS has no storage classes: every file stays online, with no archive tier or restore wait |
+| `--force-glacier-transfer`, `--ignore-glacier-warnings` | cp, mv, sync | Runs and notes that XNS has no Glacier or archive tier; every file reads back right away |
+| `--source-region`, `--destination-region` | cp, mv, sync | Runs and notes that XNS has no regions; your Relayer reaches the whole network |
+| `--request-payer` | global | Runs and notes that XNS has no requester-pays buckets |
+| `--sse-kms-key-id`, `--sse aws:kms` | cp, mv, sync, pipe | Stops with a message that XNS does not use AWS KMS keys; `--sse AES256` is the encryption option |
+| `select` | command | Stops: XNS storage does not support S3 Select, and `xns select` says so |
 
 And it adds:
 
